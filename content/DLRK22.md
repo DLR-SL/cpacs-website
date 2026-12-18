@@ -6,6 +6,7 @@ Author: Marko
 <img src="images/dlrk2022.png"
      alt="dlrk2022"
      width="200px">
+<p class="doc-figcaption">DLRK logo: DGLR</p>
 
 At the DLRK congress in Dresden, the prototype of a new software library, called *cpacsLibrary*, was presented under the title:
 
