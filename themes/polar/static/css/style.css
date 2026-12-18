@@ -3195,6 +3195,25 @@ article.news-container .entry {
 	background: #fafafa;
 }
 
+/* DLR logo below the footer links: the original black mark, toned down to the
+   grey of the footer icons so it signs the site without competing with it. */
+.footer-dlr-logo {
+	margin-top: 30px;
+}
+
+.footer-dlr-logo img {
+	display: inline-block;
+	height: 53px;
+	opacity: 0.35;
+	transition: opacity 0.2s ease;
+	width: auto;
+}
+
+.footer-dlr-logo a:hover img,
+.footer-dlr-logo a:focus img {
+	opacity: 0.7;
+}
+
 /* 33 - Footer End
 ******************************************************/
 
