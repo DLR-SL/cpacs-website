@@ -4,6 +4,7 @@ Category: Conferences
 Author: Marko 
 
 <img src="images/easn2024.png" alt="EASN 2024" height="200px">
+<p class="doc-figcaption">Conference banner: EASN</p>
 
 At the **14th EASN International Conference on “Innovation in Aviation & Space”**, held from **8–11 October 2024** in **Thessaloniki, Greece**, CPACS played a central role in a series of sessions led by the [**EU-funded IMPACT MONITOR Project**](https://impactmonitor.eu/). The conference served as a key platform for sharing digital engineering frameworks that support sustainable, system-level aviation research. We are proud to announce that **two papers initially presented during the IMPACT MONITOR sessions have now been peer-reviewed and published** in the open-access journal [*Engineering Proceedings*](https://www.mdpi.com/2673-4591/90/1).
 
