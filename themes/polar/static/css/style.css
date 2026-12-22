@@ -4655,3 +4655,331 @@ pre.doc-code[class*="language-"] {
 		padding-right: 0;
 	}
 }
+
+/* Examples page -----------------------------------------------------------
+   The page opens with a piece of a real example file whose numbers can be
+   changed, next to the wing they describe. Orange marks what the reader can
+   change and the tip it acts on, and nothing else on the page. */
+
+.ex-intro {
+	align-items: center;
+	display: grid;
+	gap: 30px 50px;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+
+.ex-title {
+	color: #282828;
+	font-size: 2.125em;
+	font-weight: 300;
+	letter-spacing: -.3px;
+	line-height: 1.25;
+	margin: 0 0 14px;
+}
+
+.ex-xml {
+	background: #eef3f8;
+	border-radius: 4px;
+	color: #2b3440;
+	font-family: Menlo, Consolas, "Courier New", monospace;
+	font-size: 13px;
+	line-height: 1.9;
+	margin-top: 22px;
+	padding: 16px 18px;
+}
+
+.ex-line {
+	display: block;
+	overflow-wrap: anywhere;
+	padding-left: calc(var(--in) * 1.5em);
+}
+
+.ex-line b {
+	color: #2f5580;
+	font-weight: 400;
+}
+
+.ex-edit {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 18px;
+}
+
+/* A fixed width, so that the slider stays put while the number changes. */
+.ex-edit > span {
+	flex: 0 0 10.5em;
+}
+
+.ex-edit output {
+	color: #a5540a;
+	display: inline;
+	font: inherit;
+	font-weight: 700;
+	padding: 0;
+}
+
+.ex-edit input[type="range"] {
+	accent-color: #c8702a;
+	cursor: pointer;
+	display: block;
+	flex: 1 1 110px;
+	height: 24px;
+	margin: 0;
+	max-width: 200px;
+	min-width: 90px;
+	width: auto;
+}
+
+.ex-edit input[type="range"]:focus {
+	outline: none;
+}
+
+.ex-edit input[type="range"]:focus-visible,
+.ex-reset:focus-visible,
+.ex-page .doc-chips a:focus-visible,
+.ex-chapters h3 a:focus-visible {
+	border-radius: 3px;
+	outline: 2px solid #3d6ca4;
+	outline-offset: 2px;
+}
+
+.ex-excerpt {
+	color: #6b7280;
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 12px 0 0;
+}
+
+.ex-reset {
+	background: none;
+	border: 0;
+	color: #3d6ca4;
+	padding: 0;
+	text-decoration: underline;
+}
+
+.ex-stage {
+	margin: 0;
+}
+
+.ex-stage svg {
+	display: block;
+	height: auto;
+	width: 100%;
+}
+
+.ex-stage path {
+	stroke-linejoin: round;
+}
+
+#ex-skin {
+	fill: #dde7f1;
+	stroke: #3d6ca4;
+	stroke-width: 1.5;
+}
+
+#ex-lines {
+	fill: none;
+	stroke: #8fadcc;
+	stroke-width: 1;
+}
+
+#ex-root {
+	fill: #3d6ca4;
+	stroke: #3d6ca4;
+	stroke-width: 1.5;
+}
+
+#ex-tip {
+	fill: none;
+	stroke: #c8702a;
+	stroke-linecap: round;
+	stroke-width: 4;
+}
+
+.ex-stage figcaption {
+	color: #6b7280;
+	font-size: 14px;
+	text-align: center;
+}
+
+.ex-stage figcaption strong {
+	color: #282828;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+
+.ex-block {
+	margin-top: 80px;
+	scroll-margin-top: 110px;
+}
+
+.ex-topics {
+	border-top: 1px solid #e6e6e6;
+	margin: 0;
+}
+
+.ex-topic {
+	border-bottom: 1px solid #e6e6e6;
+	display: grid;
+	gap: 8px 24px;
+	grid-template-columns: 15em minmax(0, 1fr);
+	padding: 14px 0;
+}
+
+.ex-topic dt {
+	color: #282828;
+	font-weight: 600;
+	line-height: 1.6;
+	padding-top: 6px;
+}
+
+.ex-topic dd {
+	margin: 0;
+}
+
+.ex-page .doc-chips a {
+	line-height: 1.5;
+}
+
+.ex-seminar {
+	display: grid;
+	gap: 40px 60px;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+/* The chapters build on each other, so the number belongs to the content and
+   the line down the side is the way through them. */
+.ex-chapters {
+	counter-reset: chapter;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ex-chapters > li {
+	counter-increment: chapter;
+	padding: 0 0 34px 60px;
+	position: relative;
+}
+
+.ex-chapters > li:last-child {
+	padding-bottom: 0;
+}
+
+.ex-chapters > li:before {
+	background: #fff;
+	border: 2px solid #3d6ca4;
+	border-radius: 50%;
+	color: #3d6ca4;
+	content: counter(chapter);
+	font-weight: 600;
+	height: 36px;
+	left: 0;
+	line-height: 32px;
+	position: absolute;
+	text-align: center;
+	top: 0;
+	width: 36px;
+	z-index: 1;
+}
+
+.ex-chapters > li:not(:last-child):after {
+	background: #c7d6e5;
+	bottom: 0;
+	content: "";
+	left: 17px;
+	position: absolute;
+	top: 36px;
+	width: 2px;
+}
+
+.ex-chapters h3,
+.ex-aside h3 {
+	font-size: 1.25em;
+	font-weight: 600;
+	line-height: 1.4;
+	margin: 0 0 6px;
+}
+
+.ex-chapters h3 {
+	padding-top: 5px;
+}
+
+.ex-chapters p,
+.ex-aside p {
+	line-height: 1.7;
+	margin-bottom: 12px;
+	max-width: 38em;
+}
+
+.ex-aside figure {
+	margin: 0 0 34px;
+}
+
+.ex-aside img {
+	display: block;
+	height: auto;
+	max-width: 100%;
+}
+
+.ex-aside h3 {
+	color: #282828;
+}
+
+.ex-aside pre.doc-code {
+	margin-bottom: 14px;
+}
+
+.ex-aside .doc-btn-hint {
+	margin-top: 14px;
+}
+
+.ex-share {
+	margin: 0;
+	max-width: 46em;
+}
+
+@media (max-width: 991px) {
+	.ex-intro,
+	.ex-seminar {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ex-stage,
+	.ex-aside {
+		max-width: 560px;
+	}
+}
+
+@media (max-width: 600px) {
+	.ex-title {
+		font-size: 1.75em;
+	}
+
+	.ex-xml {
+		font-size: 12px;
+		padding: 14px 12px;
+	}
+
+	.ex-line {
+		padding-left: calc(var(--in) * .9em);
+	}
+
+	.ex-block {
+		margin-top: 60px;
+	}
+
+	.ex-topic {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ex-topic dt {
+		padding-top: 0;
+	}
+
+	.ex-chapters > li {
+		padding-left: 50px;
+	}
+}

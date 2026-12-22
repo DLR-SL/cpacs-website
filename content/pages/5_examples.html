@@ -4,54 +4,308 @@
     <title>Examples</title>
     <meta name="date" content="2018-02-08 11:21" />
     <meta name="authors" content="DLR" />
-    <meta name="summary" content="CPACS example datasets" />
+    <meta name="summary" content="CPACS example datasets and Jupyter notebooks" />
 </head>
 
 <body>
     <section id="examples">
-        <div class="subsection-padding">
-            <div class="container">
+        <div class="ex-page">
 
-                <h2 class="doc-heading">Example datasets</h2>
-                <p class="doc-intro">
-                    Example CPACS files are kept in the repository, next to the schema they
-                    belong to.
-                </p>
-
-                <div class="row doc-band">
-                    <div class="col-md-7">
-                        <div class="doc-band-col">
-                            <p>
-                                The examples can be downloaded from
-                                <a href="https://github.com/DLR-SL/CPACS/tree/develop/examples" target="_blank"
-                                    rel="noopener">GitHub</a>. If you have an interesting CPACS file &mdash; from a
-                                project, a study, or a piece of course work &mdash; and would like to share it with
-                                other users, we would be happy to add it to the example folder.
-                            </p>
-                            <a class="doc-btn" href="https://github.com/DLR-SL/CPACS/tree/develop/examples"
-                                target="_blank" rel="noopener">Browse the examples</a>
-                        </div>
+            <div class="ex-intro">
+                <div class="ex-intro-text">
+                    <h2 class="ex-title">Change a number, change the wing</h2>
+                    <p>
+                        This is the tip section of <a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/basicWing.xml" target="_blank" rel="noopener">basicWing.xml</a>, one of the simplest
+                        CPACS examples. Move the sliders to see what its values do.
+                    </p>
+                    <div class="ex-xml" role="group" aria-label="Excerpt of basicWing.xml with three values to change">
+                        <span class="ex-line" style="--in:0"><b>&lt;section</b> uID="wing1section2"<b>&gt;</b></span>
+                        <span class="ex-line" style="--in:1"><b>&lt;translation&gt;</b></span>
+                        <span class="ex-line ex-edit" style="--in:2"><span><b>&lt;x&gt;</b><output id="ex-x-value" for="ex-x">0.5</output><b>&lt;/x&gt;</b></span><input type="range" id="ex-x" min="0" max="1" step="0.05" value="0.5" aria-label="Tip translation in x, moves the tip backwards" /></span>
+                        <span class="ex-line ex-edit" style="--in:2"><span><b>&lt;y&gt;</b><output id="ex-y-value" for="ex-y">1.0</output><b>&lt;/y&gt;</b></span><input type="range" id="ex-y" min="0.5" max="1.5" step="0.05" value="1.0" aria-label="Tip translation in y, sets the span" /></span>
+                        <span class="ex-line" style="--in:1"><b>&lt;/translation&gt;</b></span>
+                        <span class="ex-line" style="--in:1"><b>&lt;element</b> uID="wing1section2element1"<b>&gt;</b></span>
+                        <span class="ex-line" style="--in:2"><b>&lt;scaling&gt;</b></span>
+                        <span class="ex-line ex-edit" style="--in:3"><span><b>&lt;x&gt;</b><output id="ex-c-value" for="ex-c">0.5</output><b>&lt;/x&gt;</b></span><input type="range" id="ex-c" min="0.1" max="1" step="0.05" value="0.5" aria-label="Tip scaling in x, sets the tip chord" /></span>
+                        <span class="ex-line" style="--in:2"><b>&lt;/scaling&gt;</b></span>
+                        <span class="ex-line" style="--in:1"><b>&lt;/element&gt;</b></span>
+                        <span class="ex-line" style="--in:0"><b>&lt;/section&gt;</b></span>
                     </div>
-                    <div class="col-md-5">
-                        <div class="doc-band-col">
-                            <figure class="doc-figure doc-figure-plain doc-figure-compact">
-                                <a href="https://github.com/DLR-SL/CPACS/tree/develop/examples" target="_blank"
-                                    rel="noopener">
-                                    <img src="images/loadReferenceLine.png"
-                                        alt="A CPACS example: wing load reference line" />
-                                </a>
-                                <figcaption class="doc-figcaption">
-                                    One of the examples: a wing load reference line.
-                                </figcaption>
-                            </figure>
-                        </div>
-                    </div>
+                    <p class="ex-excerpt">
+                        Shortened: the file also holds the airfoil, the root section and the segment between both.
+                        <button type="button" id="ex-reset" class="ex-reset" hidden="hidden">Reset values</button>
+                    </p>
                 </div>
-
+                <figure class="ex-stage">
+                    <svg id="ex-wing" viewBox="0 0 570 385" role="img" aria-label="Wing drawn from the values of the excerpt">
+                        <path id="ex-skin" d="M121.9 256.5L118.1 250.2L111.8 239.5L102.7 224.7L91.7 206.8L79.3 187.1L66.5 167.2L57.2 152.9L48.5 140.1L40.7 129.1L34.1 120.5L29.0 114.5L25.7 111.5L24.4 111.2L24.0 112.0L292.1 119.7L292.3 119.3L292.9 119.5L294.6 121.0L297.1 124.0L300.4 128.3L304.3 133.8L308.7 140.2L313.3 147.3L319.7 157.3L325.9 167.1L331.4 176.1L335.9 183.5L339.1 188.8L341.0 192.0Z" />
+                        <path id="ex-lines" d="M158.4 245.7L155.0 239.9L149.1 230.2L140.8 216.6L130.7 200.2L119.4 182.1L107.7 163.8L99.1 150.8L91.1 139.0L84.0 129.0L77.9 121.1L73.3 115.6L70.2 112.8L69.1 112.6L68.7 113.3M194.9 235.0L191.8 229.7L186.5 220.9L179.0 208.5L169.7 193.6L159.5 177.2L148.8 160.5L141.0 148.7L133.7 138.0L127.2 128.8L121.8 121.7L117.6 116.7L114.7 114.2L113.7 113.9L113.4 114.6M231.4 224.2L228.6 219.5L223.8 211.5L217.1 200.4L208.8 187.0L199.5 172.2L189.9 157.2L182.9 146.6L176.4 136.9L170.5 128.7L165.6 122.2L161.8 117.8L159.3 115.5L158.4 115.3L158.0 115.9M268.0 213.5L265.5 209.3L261.2 202.2L255.2 192.3L247.8 180.3L239.6 167.2L231.1 153.9L224.9 144.4L219.0 135.9L213.8 128.5L209.5 122.8L206.1 118.8L203.8 116.8L203.0 116.6L202.7 117.1M304.5 202.7L302.3 199.0L298.6 192.8L293.3 184.2L286.9 173.7L279.7 162.3L272.2 150.6L266.8 142.3L261.7 134.8L257.1 128.4L253.3 123.4L250.3 119.9L248.4 118.1L247.6 118.0L247.4 118.4M111.8 239.5L335.9 183.5M91.7 206.8L325.9 167.1M66.5 167.2L313.3 147.3M48.5 140.1L304.3 133.8M34.1 120.5L297.1 124.0M25.7 111.5L292.9 119.5" />
+                        <path id="ex-root" d="M121.9 256.5L118.1 250.2L111.8 239.5L102.7 224.7L91.7 206.8L79.3 187.1L66.5 167.2L57.2 152.9L48.5 140.1L40.7 129.1L34.1 120.5L29.0 114.5L25.7 111.5L24.4 111.2L24.0 112.0L24.0 112.0L24.4 114.0L25.7 117.4L29.0 124.4L34.1 133.4L40.7 144.1L48.5 156.2L57.2 169.1L66.5 182.5L79.3 200.2L91.7 217.0L102.7 231.7L111.8 243.6L118.1 251.8L121.9 256.5Z" />
+                        <path id="ex-tip" d="M341.0 192.0L339.1 188.8L335.9 183.5L331.4 176.1L325.9 167.1L319.7 157.3L313.3 147.3L308.7 140.2L304.3 133.8L300.4 128.3L297.1 124.0L294.6 121.0L292.9 119.5L292.3 119.3L292.1 119.7" />
+                    </svg>
+                    <figcaption aria-live="polite">
+                        Leading edge sweep <strong id="ex-sweep">26.6&deg;</strong>,
+                        planform area <strong id="ex-area">0.75 m&sup2;</strong>
+                    </figcaption>
+                </figure>
             </div>
-            <!-- /.container -->
+
+            <div class="ex-block" id="example-files">
+                <h2 class="doc-heading">Example files by topic</h2>
+                <p class="doc-intro">
+                    Each file shows one part of CPACS. The examples are kept in the CPACS repository, next to
+                    the schema they belong to.
+                </p>
+                <dl class="ex-topics">
+                    <div class="ex-topic">
+                        <dt>Complete vehicles</dt>
+                        <dd>
+                            <ul class="doc-chips">
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/simpleAircraft.xml" target="_blank" rel="noopener">Simple aircraft</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/glider_schleicherASK21.xml" target="_blank" rel="noopener">Glider ASK 21</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/helicopter_robinsonR22.xml" target="_blank" rel="noopener">Helicopter R22</a></li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="ex-topic">
+                        <dt>Wings</dt>
+                        <dd>
+                            <ul class="doc-chips">
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/wingGeometry.xml" target="_blank" rel="noopener">Geometry</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/wingAirfoils_naca.xml" target="_blank" rel="noopener">NACA airfoils</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/wingAirfoils_cst.xml" target="_blank" rel="noopener">CST airfoils</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/wings_symmetry.xml" target="_blank" rel="noopener">Symmetry</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/canards.xml" target="_blank" rel="noopener">Canards</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/guideCurves.xml" target="_blank" rel="noopener">Guide curves</a></li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="ex-topic">
+                        <dt>Control surfaces</dt>
+                        <dd>
+                            <ul class="doc-chips">
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/controlSurfaces.xml" target="_blank" rel="noopener">Flaps, slats and spoilers</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/controlSurfaceShapes.xml" target="_blank" rel="noopener">Shapes</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/controlSurfaceTracks.xml" target="_blank" rel="noopener">Tracks</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/controlSurfaceCutOuts.xml" target="_blank" rel="noopener">Cut-outs</a></li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="ex-topic">
+                        <dt>Fuselage</dt>
+                        <dd>
+                            <ul class="doc-chips">
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/fuselageGeometry.xml" target="_blank" rel="noopener">Geometry</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/fuselageProfiles.xml" target="_blank" rel="noopener">Profiles</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/fuselageDecks.xml" target="_blank" rel="noopener">Decks</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/fuselageCutOuts.xml" target="_blank" rel="noopener">Cut-outs</a></li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="ex-topic">
+                        <dt>Structure</dt>
+                        <dd>
+                            <ul class="doc-chips">
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/wingStructure.xml" target="_blank" rel="noopener">Wing</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/fuselageStructure.xml" target="_blank" rel="noopener">Fuselage</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/wing_explicitRibPositioning.xml" target="_blank" rel="noopener">Rib positions</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/structuralProfiles.xml" target="_blank" rel="noopener">Structural profiles</a></li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="ex-topic">
+                        <dt>Engines and systems</dt>
+                        <dd>
+                            <ul class="doc-chips">
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/nacelles.xml" target="_blank" rel="noopener">Nacelles</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/ducts.xml" target="_blank" rel="noopener">Ducts</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/fuelTanks.xml" target="_blank" rel="noopener">Fuel tanks</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/landingGears.xml" target="_blank" rel="noopener">Landing gears</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/systems_fuelCellPod.xml" target="_blank" rel="noopener">Fuel cell pod</a></li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="ex-topic">
+                        <dt>Requirements and analyses</dt>
+                        <dd>
+                            <ul class="doc-chips">
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/aircraftGlobal.xml" target="_blank" rel="noopener">Global aircraft data</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/aeroPerformance.xml" target="_blank" rel="noopener">Aerodynamic performance</a></li>
+                                <li><a href="https://github.com/DLR-SL/CPACS/blob/develop/examples/loadAnalysis.xml" target="_blank" rel="noopener">Load analysis</a></li>
+                            </ul>
+                        </dd>
+                    </div>
+                </dl>
+                <div class="doc-actions">
+                    <a class="doc-btn" href="https://github.com/DLR-SL/CPACS/tree/develop/examples" target="_blank" rel="noopener">Browse all examples</a>
+                    <a class="doc-btn doc-btn-quiet" href="https://github.com/DLR-SL/CPACS/tree/develop/examples/python" target="_blank" rel="noopener">Python scripts</a>
+                </div>
+            </div>
+
+            <div class="ex-block" id="cpacs-seminar">
+                <h2 class="doc-heading">CPACS Seminar: learn with notebooks</h2>
+                <p class="doc-intro">
+                    The <a href="https://github.com/DLR-SL/CPACS_Seminar" target="_blank" rel="noopener">CPACS Seminar</a> is a collection of Jupyter notebooks for practising with CPACS in
+                    Python. The chapters build on each other, and many exercises come with solutions.
+                </p>
+                <div class="ex-seminar">
+                    <div>
+                        <ol class="ex-chapters">
+                            <li>
+                                <h3><a href="https://github.com/DLR-SL/CPACS_Seminar/tree/master/Notebooks/01_TiXI" target="_blank" rel="noopener">Read and write CPACS with TiXI</a></h3>
+                                <p>Open a file, change values and save it. Then plot trajectories, link engines by uID and calculate the range of an aircraft.</p>
+                                <ul class="doc-chips">
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/01_TiXI/tutorials/airportData/airportData.ipynb" target="_blank" rel="noopener">Airport data</a></li>
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/01_TiXI/tutorials/trajectory/trajectory.ipynb" target="_blank" rel="noopener">Trajectories</a></li>
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/01_TiXI/exercises/engines/aircraftEngines.ipynb" target="_blank" rel="noopener">Engines</a></li>
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/01_TiXI/exercises/range_calculation/exercise_range_calculation.ipynb" target="_blank" rel="noopener">Range</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <h3><a href="https://github.com/DLR-SL/CPACS_Seminar/tree/master/Notebooks/02_TiGL" target="_blank" rel="noopener">Work with geometry in TiGL</a></h3>
+                                <p>Turn a CPACS file into 3D shapes, export them to CAD formats and build an aircraft from a simple baseline.</p>
+                                <ul class="doc-chips">
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/02_TiGL/exercises/01_geometry_export.ipynb" target="_blank" rel="noopener">Geometry export</a></li>
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/02_TiGL/exercises/02_tigl_and_pythonocc.ipynb" target="_blank" rel="noopener">TiGL and pythonocc</a></li>
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/02_TiGL/exercises/03_create_aircraft.ipynb" target="_blank" rel="noopener">Create an aircraft</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <h3><a href="https://github.com/DLR-SL/CPACS_Seminar/tree/master/Notebooks/03_Wing" target="_blank" rel="noopener">Build a wing from scratch</a></h3>
+                                <p>Start with an empty file and add header, airfoils, sections and segments. Then change the sweep and add a winglet.</p>
+                                <ul class="doc-chips">
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/03_Wing/createWing.ipynb" target="_blank" rel="noopener">Create a wing</a></li>
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/03_Wing/transformWing.ipynb" target="_blank" rel="noopener">Transform a wing</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <h3><a href="https://github.com/DLR-SL/CPACS_Seminar/tree/master/Notebooks/04_LoadApplicationPoints" target="_blank" rel="noopener">Find load application points</a></h3>
+                                <p>Intersect a load reference line with the ribs of a wing and store the resulting points in CPACS.</p>
+                                <ul class="doc-chips">
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/04_LoadApplicationPoints/loadCaseExample.ipynb" target="_blank" rel="noopener">Load application points</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <h3><a href="https://github.com/DLR-SL/CPACS_Seminar/tree/master/Notebooks/05_ToolIntegration" target="_blank" rel="noopener">Connect your own tool</a></h3>
+                                <p>Wrap an aerodynamics tool so that it takes its input from CPACS and writes its results back, without changing the tool.</p>
+                                <ul class="doc-chips">
+                                    <li><a href="https://github.com/DLR-SL/CPACS_Seminar/blob/master/Notebooks/05_ToolIntegration/Tool_integration.ipynb" target="_blank" rel="noopener">Tool integration</a></li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+                    <aside class="ex-aside">
+                        <figure>
+                            <img src="images/loadReferenceLine.png"
+                                alt="Wing box with ribs and the load application points along the load reference line" />
+                            <figcaption class="doc-figcaption">
+                                Chapter 4 works with a wing like this one: load application points where the load
+                                reference line meets the ribs.
+                            </figcaption>
+                        </figure>
+                        <h3>Run the notebooks</h3>
+                        <p>
+                            Install <a href="https://pixi.sh/latest/installation/" target="_blank" rel="noopener">pixi</a>, then:
+                        </p>
+                        <pre class="doc-code"><code>git clone https://github.com/DLR-SL/CPACS_Seminar.git
+cd CPACS_Seminar
+pixi run lab</code></pre>
+                        <p>
+                            TiXI and TiGL are installed along with it on Windows, Linux and macOS. The
+                            <a href="https://github.com/DLR-SL/CPACS_Seminar#getting-started" target="_blank" rel="noopener">README</a> also covers conda.
+                        </p>
+                        <div class="doc-actions">
+                            <a class="doc-btn" href="https://github.com/DLR-SL/CPACS_Seminar" target="_blank" rel="noopener">Open on GitHub</a>
+                            <a class="doc-btn doc-btn-quiet" href="https://mybinder.org/v2/gh/DLR-SL/CPACS_Seminar/HEAD"
+                                target="_blank" rel="noopener">Try in Binder</a>
+                        </div>
+                        <p class="doc-btn-hint">
+                            Binder runs in the browser without installation. It takes a while to start and is
+                            sometimes unavailable.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+
+            <div class="ex-block" id="share-example">
+                <h2 class="doc-heading">Share your example</h2>
+                <p class="ex-share">
+                    Do you have an interesting CPACS file from a project, a study or a piece of course work? We would
+                    be happy to add it to the examples. <a href="{filename}8_contact.html">Get in touch</a>.
+                </p>
+            </div>
+
         </div>
     </section>
+
+    <script>
+    (function () {
+        "use strict";
+
+        // Upper side of the NACA0009 airfoil of basicWing.xml, from the trailing edge to the nose: [x, z].
+        var PROFILE = [[1.0,0.0],[0.96194,0.00463],[0.89668,0.01127],[0.80438,0.01945],[0.69134,0.02823],[0.56526,0.03638],[0.43474,0.04248],[0.33928,0.04484],[0.25,0.04466],[0.17033,0.04161],[0.10332,0.03564],[0.05156,0.0272],[0.01704,0.01646],[0.00428,0.00767],[0.0,0.0]];
+        var START = { x: 0.5, y: 1, c: 0.5 };
+        var TIP_SCALING_Z = 0.5;
+        var AZIMUTH = 0.42, ELEVATION = 0.72, SCALE = 240, LEFT = 24, TOP = 112;
+
+        var svg = document.getElementById("ex-wing");
+        var inputs = {
+            x: document.getElementById("ex-x"),
+            y: document.getElementById("ex-y"),
+            c: document.getElementById("ex-c")
+        };
+        var reset = document.getElementById("ex-reset");
+        if (!svg || !inputs.x || !inputs.y || !inputs.c || !reset) { return; }
+
+        // Seen from behind and above, with the wing root on the left.
+        function project(x, y, z) {
+            var right = y * Math.cos(AZIMUTH) + x * Math.sin(AZIMUTH);
+            var near = x * Math.cos(AZIMUTH) - y * Math.sin(AZIMUTH);
+            return [LEFT + SCALE * right, TOP + SCALE * (near * Math.sin(ELEVATION) - z * Math.cos(ELEVATION))];
+        }
+
+        // Airfoil at a share t of the way from root to tip; side is 1 for the upper surface, -1 for the lower one.
+        function rib(v, t, side) {
+            var chord = 1 + (v.c - 1) * t, height = 1 + (TIP_SCALING_Z - 1) * t;
+            return PROFILE.map(function (p) {
+                return project(v.x * t + chord * p[0], v.y * t, side * height * p[1]);
+            });
+        }
+
+        function path(points, close) {
+            return "M" + points.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L") +
+                (close ? "Z" : "");
+        }
+
+        function draw() {
+            var v = { x: +inputs.x.value, y: +inputs.y.value, c: +inputs.c.value };
+            var root = rib(v, 0, 1), tip = rib(v, 1, 1);
+            var lines = "", t, i;
+            for (t = 1; t < 6; t += 1) { lines += path(rib(v, t / 6, 1)); }
+            for (i = 2; i < root.length - 1; i += 2) { lines += path([root[i], tip[i]]); }
+
+            document.getElementById("ex-skin").setAttribute("d", path(root.concat(tip.slice().reverse()), true));
+            document.getElementById("ex-lines").setAttribute("d", lines);
+            document.getElementById("ex-root").setAttribute("d", path(root.concat(rib(v, 0, -1).reverse()), true));
+            document.getElementById("ex-tip").setAttribute("d", path(tip));
+
+            Object.keys(inputs).forEach(function (k) {
+                document.getElementById("ex-" + k + "-value").textContent = String(v[k]);
+            });
+            document.getElementById("ex-sweep").textContent = (Math.atan2(v.x, v.y) * 180 / Math.PI).toFixed(1) + "\u00b0";
+            document.getElementById("ex-area").textContent = ((1 + v.c) / 2 * v.y).toFixed(2) + " m\u00b2";
+            reset.hidden = Object.keys(START).every(function (k) { return v[k] === START[k]; });
+        }
+
+        Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener("input", draw); });
+        reset.addEventListener("click", function () {
+            Object.keys(START).forEach(function (k) { inputs[k].value = START[k]; });
+            draw();
+            inputs.x.focus();
+        });
+        draw();
+    }());
+    </script>
 </body>
 
 </html>
